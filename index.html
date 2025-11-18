@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÔN TẬP TIẾNG VIỆT 3 - TUẦN 11</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Tác giả - Chạy chữ */
+        .author-banner {
+            text-align: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            background-color: #e0f7fa;
+            border-bottom: 3px solid #00acc1;
+            overflow: hidden;
+        }
+
+        .author-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #004d40; /* Màu xanh đậm */
+            white-space: nowrap;
+            display: inline-block;
+            animation: moveText 10s linear infinite;
+        }
+
+        @keyframes moveText {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        h1 {
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #0d47a1;
+            padding-bottom: 10px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-box {
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1565c0;
+            font-size: 1.1em;
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #cfd8dc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .options label:hover {
+            background-color: #e0f7fa;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .hint-button {
+            background-color: #ffb300;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin-top: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .hint-button:hover {
+            background-color: #ffa000;
+        }
+
+        .hint-text {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #fffde7;
+            border: 1px solid #ffe082;
+            border-radius: 4px;
+            display: none;
+            color: #6d4c41;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .actions button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            margin: 0 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #submit-btn {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #submit-btn:hover {
+            background-color: #43a047;
+            transform: translateY(-2px);
+        }
+
+        #review-btn, #restart-btn {
+            background-color: #2196f3;
+            color: white;
+            display: none;
+        }
+
+        #review-btn:hover, #restart-btn:hover {
+            background-color: #1e88e5;
+            transform: translateY(-2px);
+        }
+
+        /* Kết quả */
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #009688;
+            border-radius: 8px;
+            background-color: #e8f5e9;
+            display: none;
+            text-align: center;
+        }
+
+        #results h2 {
+            color: #00796b;
+            margin-bottom: 15px;
+        }
+
+        .score-info {
+            font-size: 1.2em;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .conclusion {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #ffcdd2;
+            border: 1px solid #e57373;
+            border-radius: 6px;
+            color: #d32f2f;
+            text-align: left;
+            font-style: italic;
+        }
+
+        /* Xem lại bài */
+        .correct {
+            background-color: #c8e6c9 !important; /* Xanh lá nhạt */
+            border-color: #4caf50 !important;
+        }
+
+        .incorrect {
+            background-color: #ffcdd2 !important; /* Đỏ nhạt */
+            border-color: #f44336 !important;
+        }
+
+        .review-correct-answer {
+            color: #1b5e20;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="author-banner">
+        <div class="author-text">Design by cô Thuỳ Vinh</div>
+    </div>
+
+    <div class="quiz-container">
+        <h1>Bài Ôn Tập Tiếng Việt 3 - Tuần 11</h1>
+        
+        <form id="quiz-form">
+            </form>
+
+        <div class="actions">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp Bài</button>
+            <button type="button" id="review-btn" onclick="reviewAnswers()">Xem Lại Bài Đã Làm</button>
+            <button type="button" id="restart-btn" onclick="restartQuiz()">Làm Lại Bài</button>
+        </div>
+
+        <div id="results">
+            <h2>Kết Quả Làm Bài</h2>
+            <div class="score-info">
+                Tổng số câu hỏi: <span id="total-questions"></span>
+            </div>
+            <div class="score-info">
+                Số câu trả lời **Đúng**: <span id="correct-count" style="color: #4caf50;"></span>
+            </div>
+            <div class="score-info">
+                Số câu trả lời **Sai**: <span id="incorrect-count" style="color: #f44336;"></span>
+            </div>
+            <div class="conclusion" id="conclusion-text">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // Bài 19: Khi cả nhà bé tí (12 câu)
+            {
+                question: "Ai là tác giả của bài thơ “Khi cả nhà bé tí”?",
+                options: ["Huỳnh Mai Liên", "Ninh Đức Hậu", "Trần Đăng Khoa", "Phạm Hổ"],
+                answer: "Huỳnh Mai Liên",
+                hint: "Tác giả của bài thơ này có họ Huỳnh."
+            },
+            {
+                question: "Những ai được nhắc tới trong bài thơ?",
+                options: ["Ông, bà, bố, mẹ, con", "Ông bà, bố mẹ", "Ông, bà, bố, mẹ, tác giả", "Tất cả ông, bà, bố, mẹ, anh chị em"],
+                answer: "Ông, bà, bố, mẹ, con",
+                hint: "Bài thơ nhắc đến tất cả các thành viên cốt yếu trong gia đình: Ông, bà, bố, mẹ và bạn nhỏ (con)."
+            },
+            {
+                question: "Đâu **không** phải là câu thơ hỏi về ông của bạn nhỏ?",
+                options: ["Có trồng rau nuôi cá", "Có nghiêm như bây giờ", "Có chau mặt đánh cờ", "Có uống trà buổi sáng?"],
+                answer: "Có trồng rau nuôi cá",
+                hint: "Câu hỏi về ông thường liên quan đến các hoạt động như đánh cờ, uống trà, và tính cách 'nghiêm'."
+            },
+            {
+                question: "Bố của bạn nhỏ trong bài thơ thường làm gì?",
+                options: ["Dọn dẹp nhà cửa, uống trà, chơi cờ", "Chọi gà, chơi ô tô cùng bạn nhỏ, xem bóng đá", "Lái ô tô, say mê sửa đồ, xem bóng đá", "Không được đề cập đến."],
+                answer: "Lái ô tô, say mê sửa đồ, xem bóng đá",
+                hint: "Hoạt động điển hình của bố là lái xe, sửa đồ và xem thể thao."
+            },
+            {
+                question: "Hình ảnh của mẹ hiện ra như thế nào trong suy nghĩ của bạn nhỏ?",
+                options: ["Mẹ bé tí, chỉ lớn hơn bạn nhỏ, còn lại đều thấp hơn so với ông bà và bố.", "Mải ngồi cắm hoa, thích ra chợ gần nhà, luôn ôm một cuốn sách mỗi tối khuya.", "Mẹ hiền từ, luôn quan tâm đến mọi người trong gia đình.", "Tất cả các đáp án trên."],
+                answer: "Mải ngồi cắm hoa, thích ra chợ gần nhà, luôn ôm một cuốn sách mỗi tối khuya.",
+                hint: "Mẹ gắn liền với các hoạt động như cắm hoa, đi chợ, và đọc sách."
+            },
+            {
+                question: "Câu nào sau đây **không** đúng về bạn nhỏ khi còn bé tí?",
+                options: ["Chẳng đọc sách, chơi cờ", "Chẳng dọn dẹp, chữa đồ", "Cả ngày chỉ đùa nghịch", "Cả ngày phụ giúp bố mẹ"],
+                answer: "Cả ngày phụ giúp bố mẹ",
+                hint: "Bạn nhỏ tự nhận mình khi bé tí là 'chẳng' làm các việc người lớn và 'chỉ đùa nghịch'."
+            },
+            {
+                question: "Đâu là cách hiểu đúng của “Khi cả nhà bé tí”?",
+                options: ["Khi các thành viên trong gia đình ở lứa tuổi trẻ con.", "Khi các thành viên trong gia đình đi vào thế giới cổ tích và bị hoá thành bé tí.", "Khi gia đỉnh nhỏ lại thành bé xíu", "Tất cả các đáp án trên."],
+                answer: "Khi các thành viên trong gia đình ở lứa tuổi trẻ con.",
+                hint: "Câu hỏi của bạn nhỏ xoay quanh quá khứ, tức là khi ông bà, bố mẹ cũng là trẻ con."
+            },
+            {
+                question: "Những điều xuất hiện trong những câu hỏi của bạn nhỏ về các thành viên trong gia đình trên thực tế là gì?",
+                options: ["Là những băn khoăn, khúc mắc của bạn nhỏ về các thành viên trong gia đình.", "Là những hoạt động, tính cách có tính chất thường xuyên, điển hình mà bạn nhỏ hay để ý thấy ở các thành viên trong gia đình.", "Là những kí ức thời thơ ấu của tác giả gắn với ông bà, bố mẹ, những người luôn thương yêu mình.", "Tất cả các đáp án trên."],
+                answer: "Là những hoạt động, tính cách có tính chất thường xuyên, điển hình mà bạn nhỏ hay để ý thấy ở các thành viên trong gia đình.",
+                hint: "Các câu hỏi đều dựa trên những hành động mà bạn nhỏ quan sát thấy hằng ngày (uống trà, đánh cờ, sửa đồ...)."
+            },
+            {
+                question: "Khổ thơ cuối khác gì với các khổ trên?",
+                options: ["Cấu trúc khổ cuối khác với các khổ trên.", "Khổ cuối không còn những câu hỏi mà thay vào đó là nhưng câu kể về bạn nhỏ.", "Khổ cuối có tính chất đan xen giữa hiện tại và quá khứ.", "Cả A và B."],
+                answer: "Cả A và B.",
+                hint: "Khổ cuối chuyển từ câu hỏi về người khác sang câu kể về chính bạn nhỏ, làm thay đổi cấu trúc."
+            },
+            {
+                question: "Cấu trúc chung của các khổ thơ (trừ khổ cuối) là gì?",
+                options: ["Câu đầu xác định thời điểm, các câu sau là các câu hỏi về người được nói đến trong câu mở đầu.", "Câu đầu nêu ra thời gian, câu thứ hai hỏi về tính cách, câu ba và bốn hỏi về các hoạt động thường nhật.", "Câu đầu hỏi về thời gian, các câu sau hỏi về hoạt động điển hình.", "Tuỳ từng khổ sẽ có cấu trúc riêng."],
+                answer: "Câu đầu xác định thời điểm, các câu sau là các câu hỏi về người được nói đến trong câu mở đầu.",
+                hint: "Cấu trúc chung là: 'Khi cả nhà bé tí, ông/bà/bố/mẹ có...?'"
+            },
+            {
+                question: "Câu nào sau đây **không** đúng về bài thơ?",
+                options: ["Bài thơ thể hiện bạn nhỏ là người hay quan sát, thích tìm hiểu mặc dù bạn nhỏ hồn nhiên và ngây thơ.", "Bài thơ sử dụng ngôn ngữ theo phong cách của trẻ thơ.", "Bài thơ mang đến cho người đọc một cái nhìn toàn cảnh về trẻ con.", "Những câu hỏi của bạn nhỏ rất thú vị."],
+                answer: "Bài thơ mang đến cho người đọc một cái nhìn toàn cảnh về trẻ con.",
+                hint: "Bài thơ chủ yếu xoay quanh góc nhìn của bạn nhỏ về người thân, không phải 'cái nhìn toàn cảnh về trẻ con'."
+            },
+            {
+                question: "Những câu hỏi của bạn nhỏ về các thành viên trong gia đình có thể nói lên điều gì về bạn nhỏ?",
+                options: ["Bạn nhỏ yêu ông bà, bố mẹ.", "Bạn nhỏ có tính hiếu động.", "Bạn nhỏ hay quan sát, để ý.", "Bạn nhỏ có khả năng ghi nhớ rất tốt."],
+                answer: "Bạn nhỏ hay quan sát, để ý.",
+                hint: "Để đặt được các câu hỏi chi tiết về thói quen của người thân, bạn nhỏ phải là người **hay quan sát**."
+            },
+
+            // Bài 20: Trò chuyện cùng mẹ (8 câu)
+            {
+                question: "Bài đọc “Trò chuyện cùng mẹ” là của tác giả nào?",
+                options: ["Diệu Thuỷ", "Xuân Thuỷ", "Thanh Thảo", "Hoàng Diệu"],
+                answer: "Diệu Thuỷ",
+                hint: "Tên tác giả có vần 'uỷ'."
+            },
+            {
+                question: "Trước khi đi ngủ là khoảng thời gian như thế nào đối với Thư và Hân?",
+                options: ["Buồn nhất trong ngày vì lo lắng cho ngày mai sẽ phải đi đâu.", "Hồi hộp nhất trong buổi tối vì không biết mẹ sẽ có trò vui gì.", "Quý giá nhất trong ngày vì đó lúc gia đình của hai chị em được sum vầy.", "Vui nhất trong buổi tối."],
+                answer: "Vui nhất trong buổi tối.",
+                hint: "Đây là khoảng thời gian thư giãn và chia sẻ, mang lại niềm vui."
+            },
+            {
+                question: "Theo thói quen, ba mẹ con thường làm gì trước khi đi ngủ?",
+                options: ["Đọc sách và thủ thỉ chuyện trò.", "Xem ti vi và trò chuyện.", "Cùng ra cơ quan gặp bố một lát rồi về.", "Tất cả các đáp án trên."],
+                answer: "Đọc sách và thủ thỉ chuyện trò.",
+                hint: "Hoạt động không thể thiếu là **đọc sách** và sau đó là **trò chuyện**."
+            },
+            {
+                question: "Đâu **không** phải là một việc làm của mẹ?",
+                options: ["Kể cho hai chị em về công việc của mẹ.", "Mẹ lại kể về ngày mẹ còn bé.", "Mẹ pha trò khiến hai chị em cười như nắc nẻ.", "Mẹ chỉ ra sự khác nhau giữa truyện cổ tích Việt Nam và truyện cổ tích nước ngoài."],
+                answer: "Mẹ chỉ ra sự khác nhau giữa truyện cổ tích Việt Nam và truyện cổ tích nước ngoài.",
+                hint: "Các hoạt động của mẹ chủ yếu là kể chuyện công việc, kể chuyện ngày bé, và pha trò."
+            },
+            {
+                question: "Sau khi nghe mẹ kể chuyện xong thì hai chị em làm gì?",
+                options: ["Hai chị em cũng líu lo kể chuyện cho mẹ nghe.", "Hân kể chuyện cho Thư và mẹ nghe.", "Gọi bố vào ngủ cùng.", "Tất cả các đáp án trên."],
+                answer: "Hai chị em cũng líu lo kể chuyện cho mẹ nghe.",
+                hint: "Sau khi mẹ kể, đến lượt các con kể chuyện của mình."
+            },
+            {
+                question: "Vì sao thời gian trò chuyện của ba mẹ con cứ được cộng thêm mãi?",
+                options: ["Vì thời gian không bao giờ ngừng trôi.", "Vì mẹ thường hay quên giờ giấc, và đôi khi chỉ nói vậy cho vui.", "Vì đôi khi đã đến giờ đi ngủ nhưng chính mẹ lại là người nấn ná nghe chuyện của các con.", "Vì mẹ yêu thương các con nên khi các con muốn nói mẹ không thể không nghe."],
+                answer: "Vì đôi khi đã đến giờ đi ngủ nhưng chính mẹ lại là người nấn ná nghe chuyện của các con.",
+                hint: "Chính **mẹ** là người muốn kéo dài cuộc trò chuyện vì lắng nghe con."
+            },
+            {
+                question: "Thư và Hân có mối quan hệ thế nào?",
+                options: ["Hai người là chị em cùng cha khác mẹ. Thư là chị, Hân là em.", "Hai người là chị em ruột, Thư là chị, Hân là em.", "Hai người là chị em ruột, Hân là chị, Thư là em.", "Hai người là chị em họ. Hân là chị, Thư là em."],
+                answer: "Hai người là chị em ruột, Thư là chị, Hân là em.",
+                hint: "Bài đọc luôn nhắc đến 'hai chị em' và việc Thư (lớn hơn) kể chuyện ở trường."
+            },
+            {
+                question: "Các em có thể học hỏi điều gì qua bài đọc này?",
+                options: ["Một gia đình phải có ít nhất hai đứa con gái.", "Đọc sách, kể chuyện trước lúc đi ngủ mới là tuyệt nhất.", "Nên trò chuyện với bố mẹ nhiều hơn.", "Tất cả các đáp án trên."],
+                answer: "Nên trò chuyện với bố mẹ nhiều hơn.",
+                hint: "Bài đọc đề cao giá trị của sự **chia sẻ** và **trò chuyện** trong gia đình."
+            },
+
+            // 5 câu tự luận/tổng hợp
+            {
+                question: "Trong câu 'Sơ thú ở phố.', các tiếng in đậm cần điền dấu thanh gì để câu đúng ý?",
+                options: ["Sở thú ở phố.", "Sờ thú ở phồ.", "Sơ thú ở phố.", "Sở thú ở phó."],
+                answer: "Sở thú ở phố.",
+                hint: "Sở thú là nơi nuôi động vật. Phố là khu vực đông dân cư."
+            },
+            {
+                question: "Điền tiếng có vần **iu** hay **ưu** vào chỗ trống: 'Cô y tá sơ ………. cho bé'",
+                options: ["cứu", "cửu", "kiu", "kửu"],
+                answer: "cứu",
+                hint: "Cô y tá làm công việc **cứu** chữa."
+            },
+            {
+                question: "Điền tiếng có vần **ay** hoặc **ây** vào chỗ trống: 'Bé ………. chơi ………….bay, ……….nhà'",
+                options: ["hay, máy, xây", "say, mây, xây", "hay, máy, say", "sây, may, xay"],
+                answer: "hay, máy, xây",
+                hint: "Đây là các hoạt động: **hay** (thường) chơi **máy** bay, **xây** nhà."
+            },
+            {
+                question: "Sắp xếp các từ sau thành 1 câu hoàn chỉnh: 'gửi / đồ chơi / chị / mới / bé / cho'",
+                options: ["Chị gửi đồ chơi mới cho bé.", "Bé gửi đồ chơi mới cho chị.", "Đồ chơi mới gửi cho bé chị.", "Chị cho bé đồ chơi mới gửi."],
+                answer: "Chị gửi đồ chơi mới cho bé.",
+                hint: "Cấu trúc câu thường là: Chủ ngữ - Vị ngữ - Bổ ngữ."
+            },
+            {
+                question: "Tiếng nào sau đây có vần **oăt**?",
+                options: ["toát", "lăn", "quắt", "ngã"],
+                answer: "quắt",
+                hint: "Vần **oăt** (ví dụ: quặn, quắt, loắt...) có âm cuối là **t**."
+            }
+        ];
+
+        let currentQuizData = [];
+        const quizForm = document.getElementById('quiz-form');
+        const resultsDiv = document.getElementById('results');
+        const submitBtn = document.getElementById('submit-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Hàm xáo trộn mảng
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Hàm tạo câu hỏi và giao diện
+        function generateQuiz() {
+            // Xáo trộn thứ tự câu hỏi
+            currentQuizData = shuffleArray([...quizData]);
+            quizForm.innerHTML = '';
+            
+            currentQuizData.forEach((item, index) => {
+                const qNum = index + 1;
+                const questionBox = document.createElement('div');
+                questionBox.className = 'question-box';
+                questionBox.setAttribute('data-index', index);
+
+                let optionsHTML = '';
+                // Xáo trộn thứ tự đáp án (trừ khi cần giữ cố định)
+                const shuffledOptions = shuffleArray([...item.options]);
+                
+                shuffledOptions.forEach((option, optIndex) => {
+                    const optionId = `q${index}-opt${optIndex}`;
+                    optionsHTML += `
+                        <label for="${optionId}">
+                            <input type="radio" id="${optionId}" name="q${index}" value="${option}">
+                            ${String.fromCharCode(65 + optIndex)}. ${option}
+                        </label>
+                    `;
+                });
+
+                questionBox.innerHTML = `
+                    <div class="question-text">Câu ${qNum}: ${item.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    <button type="button" class="hint-button" onclick="toggleHint(${index})">Gợi Ý</button>
+                    <div class="hint-text" id="hint-text-${index}">${item.hint}</div>
+                `;
+                quizForm.appendChild(questionBox);
+            });
+
+            // Reset trạng thái
+            resultsDiv.style.display = 'none';
+            submitBtn.style.display = 'inline-block';
+            reviewBtn.style.display = 'none';
+            restartBtn.style.display = 'none';
+        }
+
+        // Hàm hiển thị/ẩn gợi ý
+        function toggleHint(index) {
+            const hintElement = document.getElementById(`hint-text-${index}`);
+            if (hintElement.style.display === 'block') {
+                hintElement.style.display = 'none';
+            } else {
+                hintElement.style.display = 'block';
+            }
+        }
+
+        // Hàm nộp bài
+        function submitQuiz() {
+            let correctCount = 0;
+            let incorrectCount = 0;
+            const incorrectQuestions = [];
+            
+            currentQuizData.forEach((item, index) => {
+                const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                const questionBox = document.querySelector(`.question-box[data-index="${index}"]`);
+                
+                // Loại bỏ class cũ
+                questionBox.classList.remove('correct', 'incorrect');
+                
+                if (selectedOption && selectedOption.value === item.answer) {
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                    incorrectQuestions.push({ 
+                        index: index, 
+                        question: item.question, 
+                        correctAnswer: item.answer 
+                    });
+                }
+            });
+
+            // Hiển thị kết quả
+            document.getElementById('total-questions').textContent = currentQuizData.length;
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('incorrect-count').textContent = incorrectCount;
+            
+            // Xử lý kết luận
+            let conclusion = '';
+            if (incorrectCount === 0) {
+                conclusion = "🎉 **Chúc mừng!** Em đã hoàn thành xuất sắc bài ôn tập. Hãy tiếp tục duy trì phong độ tốt này nhé!";
+            } else {
+                conclusion = "🔔 **Lưu ý:** Em cần xem lại kỹ các nội dung sau:";
+                incorrectQuestions.forEach(q => {
+                    const topic = getQuestionTopic(q.question);
+                    conclusion += `<br>- **${topic}** (Câu ${q.index + 1}): Đọc kỹ và ghi nhớ đáp án đúng là **${q.correctAnswer}**.`;
+                });
+            }
+            document.getElementById('conclusion-text').innerHTML = conclusion;
+
+            // Cập nhật trạng thái nút
+            submitBtn.style.display = 'none';
+            reviewBtn.style.display = 'inline-block';
+            restartBtn.style.display = 'inline-block';
+            resultsDiv.style.display = 'block';
+
+            // Vô hiệu hóa input sau khi nộp
+            const allInputs = quizForm.querySelectorAll('input[type="radio"]');
+            allInputs.forEach(input => input.disabled = true);
+
+            // Ẩn tất cả gợi ý
+            document.querySelectorAll('.hint-text').forEach(hint => hint.style.display = 'none');
+            document.querySelectorAll('.hint-button').forEach(btn => btn.style.display = 'none');
+        }
+
+        // Hàm xác định chủ đề câu hỏi để đưa ra lưu ý
+        function getQuestionTopic(questionText) {
+            if (questionText.includes("tác giả") || questionText.includes("cấu trúc chung")) {
+                return "Kiến thức chung về Bài thơ/Tác giả";
+            } else if (questionText.includes("ông") || questionText.includes("bố") || questionText.includes("mẹ") || questionText.includes("bạn nhỏ") || questionText.includes("cả nhà bé tí")) {
+                return "Nội dung bài thơ 'Khi cả nhà bé tí'";
+            } else if (questionText.includes("Thư và Hân") || questionText.includes("Trò chuyện cùng mẹ")) {
+                return "Nội dung bài đọc 'Trò chuyện cùng mẹ'";
+            } else if (questionText.includes("dấu") || questionText.includes("vần") || questionText.includes("sắp xếp")) {
+                return "Luyện từ và câu/Chính tả";
+            }
+            return "Nội dung bài ôn tập";
+        }
+
+        // Hàm xem lại bài
+        function reviewAnswers() {
+            currentQuizData.forEach((item, index) => {
+                const questionBox = document.querySelector(`.question-box[data-index="${index}"]`);
+                const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                const allLabels = questionBox.querySelectorAll('.options label');
+                
+                // Reset màu nền
+                allLabels.forEach(label => {
+                    label.classList.remove('correct', 'incorrect');
+                    const existingReview = label.querySelector('.review-correct-answer');
+                    if (existingReview) existingReview.remove();
+                });
+
+                // Xử lý tô màu
+                if (selectedOption) {
+                    if (selectedOption.value === item.answer) {
+                        // Câu trả lời đúng
+                        selectedOption.parentElement.classList.add('correct');
+                    } else {
+                        // Câu trả lời sai
+                        selectedOption.parentElement.classList.add('incorrect');
+                        // Highlight đáp án đúng
+                        const correctAnswerLabel = Array.from(allLabels).find(label => 
+                            label.querySelector('input').value === item.answer
+                        );
+                        if (correctAnswerLabel) {
+                            correctAnswerLabel.classList.add('correct'); // Highlight đáp án đúng màu xanh
+                            const reviewText = document.createElement('div');
+                            reviewText.className = 'review-correct-answer';
+                            reviewText.textContent = `(Đáp án đúng: ${item.answer})`;
+                            correctAnswerLabel.appendChild(reviewText);
+                        }
+                    }
+                } else {
+                    // Chưa trả lời: Highlight đáp án đúng
+                     const correctAnswerLabel = Array.from(allLabels).find(label => 
+                        label.querySelector('input').value === item.answer
+                    );
+                    if (correctAnswerLabel) {
+                        correctAnswerLabel.classList.add('correct');
+                        const reviewText = document.createElement('div');
+                        reviewText.className = 'review-correct-answer';
+                        reviewText.textContent = `(Đáp án đúng: ${item.answer})`;
+                        correctAnswerLabel.appendChild(reviewText);
+                    }
+                }
+            });
+
+            // Ẩn nút "Xem Lại" sau khi đã xem
+            reviewBtn.style.display = 'none';
+        }
+
+        // Hàm làm lại bài
+        function restartQuiz() {
+            generateQuiz(); // Tạo lại bài mới (tự động xáo trộn)
+            // Kích hoạt lại input
+            const allInputs = quizForm.querySelectorAll('input[type="radio"]');
+            allInputs.forEach(input => input.disabled = false);
+        }
+
+        // Khởi tạo bài trắc nghiệm khi tải trang
+        document.addEventListener('DOMContentLoaded', generateQuiz);
+    </script>
+
+</body>
+</html>
